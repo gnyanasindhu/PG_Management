@@ -106,7 +106,6 @@ export default function TenantPaymentsPage() {
       tenant_id: tenant.tenant_id,
       amount: paymentType === "Room" ? roomRent : foodCharges,
       type: paymentType!,
-      room_type: paymentType === "Room" ? (tenant.room_type || "Shared") : undefined,
       status: "Paid",
       payment_date: new Date().toISOString().split("T")[0],
     })

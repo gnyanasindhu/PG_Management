@@ -44,7 +44,7 @@ export interface Tenant {
   pg_id: number
   room_number: number | string
   room_type: "Single" | "2 Sharing" | "3 Sharing" | "4 Sharing" | "5 Sharing" | "Shared"
-  payment_status: "Paid" | "Unpaid"
+  payment_status: "Paid" | "Partial" | "Unpaid"
   sleep_preference?: "Early Sleeper" | "Night Owl"
 }
 
@@ -69,7 +69,7 @@ export interface Payment {
   amount: number
   type: "Room" | "Food"
   room_type?: "Single" | "2 Sharing" | "3 Sharing" | "4 Sharing" | "5 Sharing" | "Shared"
-  status: "Paid" | "Pending"
+  status: "Paid" | "Pending" | "Failed"
   payment_date: string
 }
 

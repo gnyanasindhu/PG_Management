@@ -172,7 +172,6 @@ export default function FindPGsPage() {
               <SelectContent>
                 <SelectItem value="all">All Types</SelectItem>
                 <SelectItem value="Single">Single</SelectItem>
-                <SelectItem value="Shared">Shared (Any)</SelectItem>
                 <SelectItem value="2 Sharing">2 Sharing</SelectItem>
                 <SelectItem value="3 Sharing">3 Sharing</SelectItem>
                 <SelectItem value="4 Sharing">4 Sharing</SelectItem>
@@ -233,7 +232,6 @@ export default function FindPGsPage() {
                     <SelectContent>
                       <SelectItem value="all">All Types</SelectItem>
                       <SelectItem value="Single">Single</SelectItem>
-                      <SelectItem value="Shared">Shared (Any)</SelectItem>
                       <SelectItem value="2 Sharing">2 Sharing</SelectItem>
                       <SelectItem value="3 Sharing">3 Sharing</SelectItem>
                       <SelectItem value="4 Sharing">4 Sharing</SelectItem>

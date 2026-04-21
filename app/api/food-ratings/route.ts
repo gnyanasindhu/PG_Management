@@ -20,9 +20,15 @@ export async function POST(request: Request) {
   const supabase = await createClient()
   const body = await request.json()
   
+  // Ensure pg_id is included (default to 1 if not provided)
+  const recordToInsert = {
+    ...body,
+    pg_id: body.pg_id || 1
+  }
+  
   const { data, error } = await supabase
     .from("food_ratings")
-    .insert(body)
+    .insert(recordToInsert)
     .select()
     .single()
   

@@ -391,29 +391,53 @@ export function AppProvider({ children }: { children: ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payment)
       })
+      
+      if (!response.ok) {
+        const errData = await response.json().catch(() => null)
+        console.error("Payment API error:", errData)
+        console.error("Response status:", response.status)
+        console.error("Response text:", await response.text())
+        return null
+      }
+      
       const newPayment = await response.json()
       
+      // Optimistically update payments list
       setPayments((prev) => {
-        const nextPayments = [...prev, newPayment]
+        const updatedPayments = [...prev, newPayment]
         
-        // Update tenant payment status if both Room and Food are paid
-        const tenantPayments = nextPayments.filter(p => p.tenant_id === payment.tenant_id && p.status === "Paid")
-        const hasPaidRoom = tenantPayments.some(p => p.type === "Room")
-        const hasPaidFood = tenantPayments.some(p => p.type === "Food")
+        // Derive payment_status for this tenant from the updated payments list
+        const tenantPayments = updatedPayments.filter(
+          (p) => p.tenant_id === payment.tenant_id && p.status === "Paid"
+        )
+        const hasPaidRoom = tenantPayments.some((p) => p.type === "Room")
+        const hasPaidFood = tenantPayments.some((p) => p.type === "Food")
         
+        let newStatus: "Paid" | "Partial" | "Unpaid"
         if (hasPaidRoom && hasPaidFood) {
-          setTenants((prevTenants) =>
-            prevTenants.map((t) =>
-              t.tenant_id === payment.tenant_id ? { ...t, payment_status: "Paid" } : t
-            )
-          )
+          newStatus = "Paid"
+        } else if (hasPaidRoom || hasPaidFood) {
+          newStatus = "Partial"
+        } else {
+          newStatus = "Unpaid"
         }
         
-        return nextPayments
+        // Optimistically update tenant payment_status in local state
+        setTenants((prevTenants) =>
+          prevTenants.map((t) =>
+            t.tenant_id === payment.tenant_id
+              ? { ...t, payment_status: newStatus }
+              : t
+          )
+        )
+        
+        return updatedPayments
       })
+      
       return newPayment
     } catch (e) {
       console.error("Failed to add payment", e)
+      return null
     }
   }, [payments])
 

@@ -40,7 +40,7 @@ export default function TenantFoodPage() {
     return user?.email === currentUser?.email
   })
 
-  const avgRating = getAverageFoodRating(foodRatings)
+  const avgRating = getAverageFoodRating(foodRatings) || 0
 
   // Group foodMenu by day for easier display
   const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
